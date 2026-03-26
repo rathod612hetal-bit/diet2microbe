@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+
+{% block title %}Error – Diet2Microbe{% endblock %}
+
+{% block content %}
+
+<div class="error-container">
+    <div class="error-card">
+        <div class="error-icon">&#9888;&#65039;</div>
+        <h1>Something went wrong</h1>
+        <div class="error-message">{{ message }}</div>
+        <a href="/" class="btn btn-primary">&#8592; Back to Home</a>
+    </div>
+</div>
+
+{% endblock %}

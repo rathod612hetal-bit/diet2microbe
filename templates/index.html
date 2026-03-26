@@ -1,0 +1,124 @@
+{% extends "base.html" %}
+
+{% block title %}Diet2Microbe – Gut Health Diet Checker{% endblock %}
+
+{% block content %}
+
+<!-- ===== HERO SECTION ===== -->
+<section class="hero">
+    <div class="hero-container">
+        <div class="hero-badge-india">Built for Indian Diets</div>
+        <h1>Diet2Microbe</h1>
+        <p>Enter what you ate today &mdash; roti, dal, curd, sabzi &mdash; and find out whether your diet is good for your gut bacteria.</p>
+        <a href="#predict" class="hero-btn">Check My Diet</a>
+    </div>
+</section>
+
+<!-- ===== INDIA DIFFERENTIATOR STRIP ===== -->
+<div class="india-strip">
+    <div class="india-strip-inner">
+        <span class="india-strip-item">&#127839; IFCT-validated Indian foods</span>
+        <span class="india-strip-sep">&middot;</span>
+        <span class="india-strip-item">&#129367; Curd &amp; idli recognised as probiotics</span>
+        <span class="india-strip-sep">&middot;</span>
+        <span class="india-strip-item">&#127807; Dal &amp; rajma as prebiotic fibre sources</span>
+        <span class="india-strip-sep">&middot;</span>
+        <span class="india-strip-item">&#129372; Curcumin &amp; spice effects included</span>
+    </div>
+</div>
+
+<!-- ===== HOW IT WORKS ===== -->
+<section class="section" style="background: white;">
+    <div class="container">
+        <div class="section-header">
+            <h2 class="section-title">How It Works</h2>
+            <p class="section-subtitle">Three simple steps to understand your gut health</p>
+        </div>
+        <div class="grid-3">
+            <div class="step-card">
+                <div class="step-number">1</div>
+                <h3>Add Your Foods</h3>
+                <p>Search for the Indian foods you ate today &mdash; roti, dal, curd, fruits, sabzi &mdash; and add them one by one.</p>
+            </div>
+            <div class="step-card">
+                <div class="step-number">2</div>
+                <h3>We Analyse It</h3>
+                <p>The tool looks at the nutrients in your food and checks how they affect your gut bacteria.</p>
+            </div>
+            <div class="step-card">
+                <div class="step-number">3</div>
+                <h3>See Your Result</h3>
+                <p>You get a clear result showing whether your diet is helping or not helping your gut health.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ===== DIET INPUT FORM ===== -->
+<section class="section" id="predict">
+    <div class="container">
+        <div class="section-header">
+            <h2 class="section-title">What did you eat today?</h2>
+            <p class="section-subtitle">Search for each food, add it to your list, then click the button to see your result</p>
+        </div>
+
+        <div class="input-section">
+            <div class="form-card">
+                <!-- Hidden form that gets submitted -->
+                <form action="/predict" method="post" id="dietForm">
+                    <input type="hidden" name="foods" id="hiddenFoods" value="">
+                    <input type="hidden" name="portions" id="hiddenPortions" value="">
+                </form>
+
+                <!-- Search and Add Row -->
+                <div class="form-row">
+                    <div class="form-group" style="flex: 2;">
+                        <label for="foodSearch">Food Name</label>
+                        <input type="text" class="form-input" id="foodSearch"
+                               placeholder="e.g. roti, dal, banana, curd…"
+                               autocomplete="off">
+                        <div id="autocompleteDropdown" class="autocomplete-dropdown"></div>
+                        <div class="helper">Type to search — suggestions will appear below</div>
+                    </div>
+                    <div class="form-group" style="flex: 1;">
+                        <label for="portionInput">How much? (grams)</label>
+                        <input type="number" class="form-input" id="portionInput"
+                               placeholder="e.g. 150" min="1">
+                        <div class="helper">Leave empty to use a standard serving</div>
+                    </div>
+                    <div class="btn-add-wrapper">
+                        <label class="btn-add-label">&nbsp;</label>
+                        <button type="button" class="btn-add" id="addFoodBtn">+ Add</button>
+                        <div class="helper">&nbsp;</div>
+                    </div>
+                </div>
+
+                <!-- Food List Preview -->
+                <div class="food-list-panel">
+                    <div class="food-list-header">
+                        <h4>Your Food List</h4>
+                        <span class="food-count-badge" id="foodCount">0 foods</span>
+                    </div>
+                    <div id="foodListContainer">
+                        <div class="food-list-empty">No foods added yet. Search and add foods above.</div>
+                    </div>
+                </div>
+
+                <!-- Submit Button -->
+                <button type="button" class="btn-submit" id="submitDiet" disabled>
+                    Check My Gut Health
+                </button>
+
+                <!-- Example hint -->
+                <div class="example-hint">
+                    <strong>Not sure what to try?</strong>
+                    Add these: roti_whole_wheat (60g), dal_moong (200g), curd_dahi (200g), guava (90g)
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+
+
+{% endblock %}

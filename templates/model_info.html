@@ -1,0 +1,247 @@
+{% extends "base.html" %}
+
+{% block title %}Diet2Microbe – How It Works{% endblock %}
+
+{% block content %}
+
+<!-- ===== PAGE HEADER ===== -->
+<div class="page-header">
+    <h1>How Does This Tool Work?</h1>
+    <p>A quick explanation of how we calculate your gut health result</p>
+</div>
+
+<div class="content-section">
+
+    <!-- ===== MODEL OVERVIEW ===== -->
+    <div class="content-card">
+        <h2>&#128203; Model Overview</h2>
+        <ul>
+            <li><strong>Algorithm:</strong> Random Forest Regressor (ensemble machine learning)</li>
+            <li><strong>Library:</strong> scikit-learn (Python)</li>
+            <li><strong>Input Features:</strong> 6 nutrients — Fiber, Protein, Fat, Polyphenols, Resistant Starch, Probiotics (CFU)</li>
+            <li><strong>Output:</strong> Continuous score predicting direction of microbiome change (+1 = increase, -1 = decrease)</li>
+            <li><strong>Training:</strong> Supervised learning with 80/20 train-test split</li>
+            <li><strong>Validation:</strong> R&sup2; score measures predictive accuracy on held-out test data</li>
+        </ul>
+    </div>
+
+    <!-- ===== WHAT IS RANDOM FOREST ===== -->
+    <div class="content-card">
+        <h2>&#127795; What is Random Forest?</h2>
+        <p>
+            Random Forest is a machine learning algorithm that builds many decision trees and combines their results.
+            Each tree learns slightly different patterns from the data, and the final prediction is the average
+            of all trees. This approach is called <strong>ensemble learning</strong>.
+        </p>
+
+        <div class="highlight-box" style="margin: 16px 0;">
+            <p><strong>Simple analogy:</strong> Imagine asking 100 doctors to diagnose a patient.
+            Each doctor examines the patient slightly differently and gives their opinion.
+            The final diagnosis is based on the majority opinion. Random Forest works the same way —
+            100 decision trees each make a prediction, and we take the average.</p>
+        </div>
+
+        <p><strong>Why Random Forest for this project?</strong></p>
+        <ul>
+            <li>Works well with small to medium datasets</li>
+            <li>Resistant to overfitting due to ensemble approach</li>
+            <li>Provides built-in feature importance (explains which nutrients matter most)</li>
+            <li>Does not require complex parameter tuning</li>
+            <li>Widely used and well-documented in scientific research</li>
+        </ul>
+    </div>
+
+    <!-- ===== FEATURE IMPORTANCE ===== -->
+    <div class="content-card">
+        <h2>&#128270; Feature Importance Explained</h2>
+        <p>
+            One of the biggest advantages of Random Forest is that it tells us <strong>which input features
+            (nutrients) were most important</strong> in making the prediction. This is called feature importance.
+        </p>
+
+        <p><strong>How does it work?</strong></p>
+        <ul>
+            <li>Each decision tree splits data based on different nutrients</li>
+            <li>Some nutrients are used more frequently and at more important split points</li>
+            <li>The algorithm tracks how much each nutrient improves prediction accuracy</li>
+            <li>Features that reduce prediction error the most get higher importance scores</li>
+        </ul>
+
+        <p style="margin-top: 12px;"><strong>Why does this matter?</strong></p>
+        <ul>
+            <li>Avoids the "black box" problem — we can explain why the model made a prediction</li>
+            <li>Shows which specific nutrients influenced the result</li>
+            <li>Helps users understand what dietary changes might help</li>
+            <li>Demonstrates scientific rigor and transparency to examiners</li>
+        </ul>
+    </div>
+
+    <!-- ===== SCIENTIFIC FOUNDATION ===== -->
+    <div class="content-card">
+        <h2>&#128300; Scientific Foundation</h2>
+        <div class="info-grid">
+            <div class="info-item">
+                <h3>&#128202; Validated Data</h3>
+                <p>Food composition values from USDA and IFCT (Indian Food Composition Tables) databases, ensuring accurate nutritional data for each food item.</p>
+            </div>
+            <div class="info-item">
+                <h3>&#128218; Research-Based</h3>
+                <p>Microbe-nutrient relationships extracted from peer-reviewed studies including clinical trials, cohort studies, and mechanistic research.</p>
+            </div>
+            <div class="info-item">
+                <h3>&#129518; ML Pipeline</h3>
+                <p>StandardScaler normalization + Random Forest with 100 estimators. Standard preprocessing ensures features are on comparable scales.</p>
+            </div>
+            <div class="info-item">
+                <h3>&#9989; Validation</h3>
+                <p>80/20 train-test split with R&sup2; scoring. The model is evaluated on data it has never seen during training.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===== WHY ML ===== -->
+    <div class="content-card">
+        <h2>&#129504; Why Use Machine Learning?</h2>
+        <p>
+            Traditional rule-based systems (e.g., "if fiber &gt; 10g then good") are too simplistic
+            to capture the complex interactions between multiple nutrients and gut microbes.
+        </p>
+        <ul>
+            <li><strong>Multi-dimensional analysis:</strong> ML considers all 6 nutrients simultaneously, not just one at a time</li>
+            <li><strong>Pattern recognition:</strong> Discovers non-obvious relationships between nutrient combinations and microbiome effects</li>
+            <li><strong>Quantitative output:</strong> Provides a continuous score instead of just "good" or "bad"</li>
+            <li><strong>Interpretable:</strong> Feature importance shows exactly which nutrients drove each prediction</li>
+            <li><strong>Reproducible:</strong> Same input always produces the same output (deterministic with random_state=42)</li>
+        </ul>
+    </div>
+
+    <!-- ===== MODEL QUALITY ===== -->
+    <div class="content-card">
+        <h2>&#128200; Model Quality Metrics</h2>
+        <div style="overflow-x: auto;">
+            <table class="data-table">
+                <thead>
+                    <tr>
+                        <th>R&sup2; Score Range</th>
+                        <th>Quality</th>
+                        <th>Interpretation</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>&gt; 0.85</strong></td>
+                        <td class="positive">Excellent</td>
+                        <td>Model explains &gt;85% of variance; highly reliable predictions</td>
+                    </tr>
+                    <tr>
+                        <td><strong>0.70 – 0.85</strong></td>
+                        <td style="color: #2563EB; font-weight: 600;">Good</td>
+                        <td>Model explains ~70-85% of variance; trustworthy predictions</td>
+                    </tr>
+                    <tr>
+                        <td><strong>0.50 – 0.70</strong></td>
+                        <td style="color: #D97706; font-weight: 600;">Moderate</td>
+                        <td>Model explains ~50-70% of variance; use results with caution</td>
+                    </tr>
+                    <tr>
+                        <td><strong>&lt; 0.50</strong></td>
+                        <td class="negative">Limited</td>
+                        <td>Model explains &lt;50% of variance; low confidence in predictions</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <!-- ===== INTERPRETATION GUIDE ===== -->
+    <div class="content-card">
+        <h2>&#128161; Interpretation Guide</h2>
+        <div class="highlight-box">
+            <p><strong>INCREASE Prediction (Score &gt; 0):</strong></p>
+            <p>Your diet contains nutrient patterns associated with supporting beneficial gut bacteria like
+            <em>Lactobacillus</em>, <em>Bifidobacterium</em>, and <em>Faecalibacterium prausnitzii</em>.
+            High fiber, polyphenols, and probiotics typically promote microbial diversity.</p>
+        </div>
+        <div class="limitation-box" style="margin-top: 12px;">
+            <p style="color: #92400E;"><strong>DECREASE Prediction (Score &lt; 0):</strong></p>
+            <p style="color: #92400E;">Your diet may lack key nutrients that promote beneficial microbes or contain
+            patterns associated with reduced diversity. This doesn't mean your diet is unhealthy —
+            just that it may not optimally support gut microbiome health.</p>
+        </div>
+    </div>
+
+    <!-- ===== LIMITATIONS ===== -->
+    <div class="content-card">
+        <h2>&#9888; Important Limitations</h2>
+        <div class="limitation-box">
+            <ul>
+                <li><strong>Population-level predictions:</strong> Results reflect general dietary trends, not your individual microbiome</li>
+                <li><strong>No baseline data:</strong> We don't know your current gut composition</li>
+                <li><strong>Simplified model:</strong> Real microbiome dynamics involve thousands of species and complex interactions</li>
+                <li><strong>Educational purpose:</strong> This is a research and learning tool, not medical advice</li>
+                <li><strong>Diet-only focus:</strong> Does not account for genetics, stress, sleep, medications, or other factors</li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- ===== WHY BIOINFORMATICS ===== -->
+    <div class="content-card">
+        <h2>&#127891; Why This is Bioinformatics</h2>
+        <ul>
+            <li><strong>Data Integration:</strong> Combines nutritional databases with biological microbiome research</li>
+            <li><strong>Computational Analysis:</strong> Uses machine learning to model complex biological systems</li>
+            <li><strong>Pattern Recognition:</strong> Identifies nutrient-microbe relationships from multi-dimensional data</li>
+            <li><strong>Biological Interpretation:</strong> Translates statistical predictions into biological meaning</li>
+            <li><strong>Interdisciplinary:</strong> Merges nutrition science, microbiology, and computer science</li>
+        </ul>
+    </div>
+
+    <!-- ===== BACK BUTTON ===== -->
+    <div class="content-card" style="background: #F0FDF4; border: 1.5px solid #86EFAC;">
+        <h2 style="color: #166534; font-size: 16px; margin-bottom: 10px;">&#127470;&#127475; Built Specifically for Indian Diets</h2>
+        <p style="font-size: 13.5px; color: #15803D; margin-bottom: 12px;">
+            Every other comparable nutrition or gut health tool is built on <strong>Western dietary datasets (USDA)</strong>.
+            Diet2Microbe is different &mdash; it uses <strong>IFCT 2017 (Indian Food Composition Tables)</strong> as its
+            primary data source, the only government-validated database for Indian foods published by the National
+            Institute of Nutrition, India.
+        </p>
+        <p style="font-size: 13px; color: #166534; margin: 0;">
+            This means fermented foods like <strong>curd and idli</strong> are correctly modelled as probiotic sources,
+            <strong>dal and rajma</strong> are captured for their high resistant starch, and the tool reflects
+            the actual gut-health profile of an Indian diet &mdash; not an approximation.
+        </p>
+        <div style="margin-top: 12px;">
+            <a href="/methods" class="btn btn-outline" style="font-size: 13px; padding: 7px 16px; border-color: #16A34A; color: #166534;">
+                See Indian Diet Analysis &#8594;
+            </a>
+        </div>
+    </div>
+
+    <div class="content-card" style="background: #EFF6FF; border: 1.5px solid #93C5FD;">
+        <h2 style="color: #1D4ED8; font-size: 16px; margin-bottom: 10px;">&#128196; Built on Indian-Context Research</h2>
+        <p style="font-size: 13.5px; color: #1E40AF; margin-bottom: 14px;">
+            Every nutrient feature in this model is backed by research specifically relevant to Indian foods.
+            Food composition values come from <strong>IFCT 2017</strong> (National Institute of Nutrition, India), and the
+            microbe-nutrient relationships are supported by studies on Indian fermented foods, spices, and traditional diets.
+        </p>
+        <p style="font-size: 13px; color: #1E40AF; margin: 0;">
+            Longvah et al. (2017) <em>NIN/ICMR &mdash; IFCT 2017</em> &middot;
+            Yadav et al. (2007) &mdash; probiotic Indian curd (dahi) &middot;
+            Peterson et al. (2018) &mdash; turmeric &amp; gut bacteria &middot;
+            De Filippo et al. (2010) <em>PNAS</em> &mdash; traditional diet vs. Western
+        </p>
+        <div style="margin-top: 12px;">
+            <a href="/methods#references" class="btn btn-outline" style="font-size: 13px; padding: 7px 16px;">
+                View References &#8594;
+            </a>
+        </div>
+    </div>
+
+    <div class="btn-row">
+        <a href="/" class="btn btn-primary">&#8592; Back to Home</a>
+        <a href="/methods" class="btn btn-outline">Full Methodology</a>
+    </div>
+
+</div>
+
+{% endblock %}

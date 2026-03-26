@@ -1,0 +1,49 @@
+microbe_name,nutrient_or_compound,effect_type,effect_description,evidence_type,health_implication,reference
+Bifidobacterium,inulin,increase,Prebiotic inulin is selectively fermented and increases bifidobacterial growth,human_clinical_trials,improves bowel regularity and overall gut comfort,prebiotic_review
+Bifidobacterium,FOS,increase,FOS serves as substrate specifically utilized by bifidobacteria,human_clinical_trials,enhances immunity and reduces constipation,prebiotic_review
+Bifidobacterium,GOS,increase,GOS promotes bifidobacteria especially in infants and young children,randomized_controlled_trials,supports infant gut development and reduces colic,clinical_trial_review
+Bifidobacterium,dietary_fiber,increase,Dietary fiber fermentation produces SCFA that favor bifidobacteria,population_studies,better metabolic health and colon protection,microbiome_population_review
+Bifidobacterium,polyphenols,increase,Polyphenol metabolites cross-feed and support bifidobacterial growth,animal_and_human_studies,reduces inflammation and oxidative stress,polyphenol_microbiome_review
+Bifidobacterium,high_sugar_diet,decrease,High sugar low fiber diet reduces abundance of beneficial bifidobacteria,observational_studies,higher risk of dysbiosis and metabolic problems,western_diet_review
+Lactobacillus,fermented_milk_products,increase,Fermented milk products provide live Lactobacillus strains and support colonization,clinical_food_microbiology,reduces diarrhea and improves lactose tolerance,probiotic_textbook
+Lactobacillus,vegetable_ferments,increase,Fermented vegetables supply Lactobacillus species and promote growth,food_microbiology,supports immune health and gut microbial diversity,fermented_food_review
+Lactobacillus,polyphenols,increase,Polyphenols enhance growth and survival of Lactobacillus species,animal_and_human_studies,reduces inflammation and improves metabolic markers,polyphenol_microbiome_review
+Lactobacillus,antibiotic_use,decrease,Antibiotics reduce Lactobacillus populations by killing susceptible strains,clinical_observation,risk of antibiotic associated diarrhea and dysbiosis,antibiotic_microbiome_review
+Lactobacillus,refined_carbohydrates,decrease,Refined low fiber diets reduce lactic acid bacteria diversity,dietary_pattern_studies,increased risk of obesity and metabolic disease,western_diet_review
+Faecalibacterium_prausnitzii,resistant_starch,increase,Resistant starch fermentation increases butyrate-producing Faecalibacterium,human_intervention_studies,reduced inflammation via butyrate production,RS_microbiome_review
+Faecalibacterium_prausnitzii,dietary_fiber,increase,High fiber diet supports abundance of Faecalibacterium prausnitzii,cohort_studies,protective effect against inflammatory bowel disease,IBD_microbiome_review
+Faecalibacterium_prausnitzii,high_fat_diet,decrease,High fat diets are associated with reduction of Faecalibacterium populations,animal_and_human_studies,increased gut inflammation risk,diet_inflammation_review
+Faecalibacterium_prausnitzii,antibiotics,decrease,Faecalibacterium is highly sensitive to antibiotics leading to decline,clinical_studies,loss of anti-inflammatory bacteria causes dysbiosis,antibiotic_microbiome_review
+Akkermansia_muciniphila,polyphenols,increase,Polyphenols increase abundance of Akkermansia in gut microbiome,animal_and_human_studies,improves gut barrier and metabolic outcomes,polyphenol_microbiome_review
+Akkermansia_muciniphila,metformin,increase,Metformin intake is associated with increased Akkermansia levels,clinical_observation,better glucose control and insulin sensitivity,metformin_microbiome_review
+Akkermansia_muciniphila,high_fat_diet,decrease,High fat diet reduces Akkermansia muciniphila abundance,animal_models,associated with obesity and metabolic syndrome,obesity_microbiome_review
+Akkermansia_muciniphila,mucin,increase,Akkermansia uses mucin as energy source and increases with mucin availability,mechanistic_studies,supports mucus layer integrity and gut barrier,microbiome_mechanism_review
+Roseburia,resistant_starch,increase,Resistant starch promotes Roseburia growth through SCFA production,dietary_intervention_studies,improves gut barrier and reduces inflammation,RS_microbiome_review
+Roseburia,whole_grain_fiber,increase,Whole grain fibers increase Roseburia species,controlled_diet_studies,improves insulin sensitivity and bowel health,wholegrain_microbiome_review
+Eubacterium_rectale,resistant_starch,increase,Resistant starch increases major butyrate producer Eubacterium rectale,dietary_intervention_studies,anti-inflammatory colonic environment,RS_microbiome_review
+Anaerostipes,dietary_fiber,increase,Dietary fiber fermentation favors Anaerostipes abundance,microbiome_diet_studies,increases SCFA which protects colon cells,SCFA_review
+Coprococcus,fiber,increase,Fiber rich diets promote Coprococcus which produces SCFA,population_studies,better mental and metabolic health,SCFA_review
+Ruminococcus_bromii,resistant_starch,increase,Ruminococcus bromii degrades resistant starch granules and thrives,mechanistic_human_studies,supports butyrate production and gut homeostasis,RS_microbiome_review
+Escherichia_coli_pathogenic,high_sugar_low_fiber_diet,increase,Western style high sugar low fiber diet promotes pathogenic E coli expansion,observational_studies,higher infection and inflammation risk,western_diet_microbiome_review
+Escherichia_coli_pathogenic,resistant_starch,decrease,Resistant starch lowers pH and suppresses pathogenic E coli,human_and_invitro,reduced pathogen load and lower infection risk,SCFA_pathogen_review
+Clostridioides_difficile,antibiotic_use,increase,Antibiotics disrupt gut flora allowing C difficile overgrowth,clinical_studies,risk of severe diarrhea after antibiotics,Cdiff_review
+Clostridioides_difficile,butyrate,decrease,Butyrate inhibits growth and toxin production of C difficile,mechanistic_and_animal,prevents antibiotic-associated diarrhea and colitis,SCFA_review
+Klebsiella,low_fiber_high_fat,increase,Low fiber high fat pattern allows Klebsiella expansion,animal_and_human_studies,risk of colitis and systemic inflammation,enterobacteriaceae_review
+Enterobacter,western_diet,increase,Western diet favors Enterobacteriaceae including Enterobacter,observational_studies,linked with metabolic syndrome and obesity,obesity_microbiome_review
+Proteus,animal_protein_high,increase,High animal protein intake increases bile tolerant Proteus species,diet_association_studies,associated with IBD and inflammation,IBD_microbiome_review
+Salmonella,raw_or_contaminated_food,increase,Food contamination increases Salmonella colonization risk,clinical_evidence,risk of acute gastroenteritis,infectious_disease_review
+Campylobacter,undercooked_poultry,increase,Undercooked poultry exposure increases Campylobacter colonization risk,epidemiological_studies,risk of acute diarrhea and abdominal pain,infectious_disease_review
+Staphylococcus_aureus,antibiotic_use,decrease,Antibiotic exposure allows Staphylococcus aureus overgrowth,clinical_observation,risk of systemic or skin infections,antibiotic_microbiome_review
+Fusobacterium_nucleatum,red_meat_high_low_fiber,increase,Low fiber meat rich diet associated with Fusobacterium nucleatum enrichment,case_control_studies,increased risk of colorectal cancer,CRC_microbiome_review
+Desulfovibrio,sulfur_rich_diet,increase,Dietary sulfur favors sulfate reducing Desulfovibrio species,microbiome_association_studies,mucosal irritation and inflammation risk,microbiome_association_review
+Butyrate_producers_group,resistant_starch,increase,Resistant starch promotes butyrate producing bacteria as a functional group,multiple_human_trials,protects colon through SCFA production,RS_microbiome_review
+SCFA_production,dietary_fiber,increase,Dietary fiber increases production of short chain fatty acids,clinical_trials,stronger gut barrier and immune signaling,SCFA_review
+Bacteroides,dietary_fiber,increase,Dietary fiber supports Bacteroides dominant microbiome enterotype,microbiome_population_studies,supports healthy microbiome composition,enterotype_review
+Prevotella,dietary_fiber,increase,High fiber plant based diets favor Prevotella rich microbiome,microbiome_population_studies,associated with fiber-adapted microbiome type,enterotype_review
+Blautia,dietary_fiber,increase,Dietary fiber supports health-associated Blautia species,microbiome_population_studies,supports metabolic and liver health,microbiome_health_review
+Alistipes,dietary_fiber,increase,Low fiber inflammatory diets associated with Alistipes increase,animal_and_human_studies,associated with depression and inflammation when high,IBD_microbiome_review
+Bilophila_wadsworthia,animal_fat_and_bile_acids,increase,High fat and bile acids increase Bilophila wadsworthia abundance,animal_and_human_studies,associated with IBD and bile-acid dysbiosis,bile_acid_microbiome_review
+Helicobacter_pylori,sulfur_rich_diet,increase,Mucus availability allows Helicobacter pylori persistence in stomach niche,clinical_gastroenterology,risk of gastric ulcers and gastric cancer,H_pylori_review
+Eubacterium_hallii,mucus_layer,increase,Eubacterium hallii increases with fiber and participates in butyrate synthesis,microbiome_diet_studies,supports butyrate synthesis and colon health,butyrate_pathway_review
+Collinsella,dietary_fiber,increase,Collinsella associated with high sugar refined carbohydrate patterns,dietary_pattern_studies,associated with high sugar dysbiosis profile,refined_carb_microbiome_review
+Methanobrevibacter_smithii,high_sugar_diet,increase,Methanobrevibacter smithii increases with high fiber fermentation hydrogen availability,mechanistic_and_population_studies,associated with methane production and constipation,methanogen_review

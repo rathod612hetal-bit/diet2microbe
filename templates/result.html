@@ -1,0 +1,168 @@
+{% extends "base.html" %}
+
+{% block title %}Diet2Microbe – Your Results{% endblock %}
+
+{% block content %}
+
+<!-- ===== PAGE HEADER ===== -->
+<div class="page-header">
+    <h1>Your Diet Result</h1>
+    <p>Here is what we found based on the foods you entered</p>
+</div>
+
+<div class="content-section">
+
+    <!-- Excluded foods warning (if any) -->
+    {% if excluded_warning %}
+    <div class="warning-box">
+        <span class="warning-icon">&#9888;</span>
+        <div>
+            <strong>Some foods were not recognised</strong> &mdash; {{ excluded_warning }}
+            <div style="font-size: 13px; margin-top: 4px; opacity: 0.85;">The result is still calculated based on the foods that were found. Try checking the spelling next time.</div>
+        </div>
+    </div>
+    {% endif %}
+
+    <!-- ===== FOODS ANALYZED ===== -->
+    <div class="card" style="margin-bottom: 24px;">
+        <div class="card-header">
+            <div class="card-icon">&#127858;</div>
+            <span class="card-title">Foods you entered</span>
+        </div>
+        <div class="food-tags">
+            {% for food in input_foods %}
+            <span class="food-tag">{{ food }}</span>
+            {% endfor %}
+        </div>
+    </div>
+
+    <!-- ===== PREDICTION RESULT ===== -->
+    <div class="result-banner {% if result.direction == 'increase' %}positive{% else %}negative{% endif %}">
+        <div class="result-direction">
+            {% if result.direction == 'increase' %}
+            &#10004; Good for your gut!
+            {% else %}
+            &#9888; Could be better
+            {% endif %}
+        </div>
+        <div class="result-headline">
+            {% if result.direction == 'increase' %}
+            Your diet is supporting your gut bacteria
+            {% else %}
+            Your diet may not be supporting your gut bacteria
+            {% endif %}
+        </div>
+        <div class="result-description">
+            {% if result.direction == 'increase' %}
+            The foods you ate are rich in nutrients that help good bacteria grow in your gut. Keep it up!
+            {% else %}
+            Your meal may be low in things like fibre, fermented foods, or plant variety — these are what good gut bacteria need. Try adding more fruits, vegetables, or curd to your diet.
+            {% endif %}
+        </div>
+    </div>
+
+    <!-- ===== SCORE METRICS ===== -->
+    <div class="metric-row">
+        <div class="metric-card">
+            <div class="metric-label">Prediction Score</div>
+            <div class="metric-value">{{ "%.2f"|format(result.score) }}</div>
+            <div class="metric-sub">Above 0 = good for gut | Below 0 = not ideal</div>
+        </div>
+        <div class="metric-card">
+            <div class="metric-label">Foods Recognised</div>
+            <div class="metric-value">{{ num_foods_matched }}</div>
+            <div class="metric-sub">out of the foods you entered</div>
+        </div>
+        <div class="metric-card">
+            <div class="metric-label">Tool Confidence</div>
+            <div class="metric-value">
+                <span class="badge-reliability badge-{{ reliability_label|lower }}">{{ reliability_label }}</span>
+            </div>
+            <div class="metric-sub">Based on model accuracy</div>
+        </div>
+    </div>
+
+    <!-- ===== NUTRIENT PROFILE ===== -->
+    <div class="card" style="margin-bottom: 24px;">
+        <div class="card-header">
+            <div class="card-icon">&#128200;</div>
+            <span class="card-title">Nutrients found in your food</span>
+        </div>
+        <div class="nutrient-grid">
+            <div class="nutrient-card">
+                <div class="nutrient-label">Dietary Fiber</div>
+                <div class="nutrient-value">{{ "%.1f"|format(totals.fiber) }} <span class="nutrient-unit">g</span></div>
+            </div>
+            <div class="nutrient-card">
+                <div class="nutrient-label">Protein</div>
+                <div class="nutrient-value">{{ "%.1f"|format(totals.protein) }} <span class="nutrient-unit">g</span></div>
+            </div>
+            <div class="nutrient-card">
+                <div class="nutrient-label">Fat</div>
+                <div class="nutrient-value">{{ "%.1f"|format(totals.fat) }} <span class="nutrient-unit">g</span></div>
+            </div>
+            <div class="nutrient-card">
+                <div class="nutrient-label">Polyphenols</div>
+                <div class="nutrient-value">{{ "%.1f"|format(totals.polyphenol) }} <span class="nutrient-unit">mg</span></div>
+            </div>
+            <div class="nutrient-card">
+                <div class="nutrient-label">Resistant Starch</div>
+                <div class="nutrient-value">{{ "%.1f"|format(totals.resistant_starch) }} <span class="nutrient-unit">g</span></div>
+            </div>
+            <div class="nutrient-card">
+                <div class="nutrient-label">Probiotics</div>
+                <div class="nutrient-value">{{ "%.0f"|format(totals.probiotics) }} <span class="nutrient-unit">CFU</span></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===== FEATURE IMPORTANCE CHART ===== -->
+    <div class="chart-container">
+        <div class="chart-title">Which nutrients had the most effect?</div>
+        <div class="chart-subtitle">Green bars = helped your gut &nbsp;|&nbsp; Red bars = worked against it</div>
+        <div class="chart-wrapper">
+            <canvas id="featureChart"></canvas>
+        </div>
+    </div>
+
+
+
+    <!-- ===== EXPLANATION ===== -->
+    <div class="explanation-card">
+        <h3>What does this mean for you?</h3>
+        {% if result.direction == 'increase' %}
+        <p>Your meal contains <strong>fibre, probiotics, and plant-based nutrients</strong> that feed and grow the good bacteria in your gut. Good gut bacteria help with digestion, immunity, and overall wellbeing.</p>
+        <p>Foods like whole grains, pulses, curd, and fruits are especially helpful &mdash; and your meal seems to have a good mix of these.</p>
+        {% else %}
+        <p>Your meal may be <strong>low in fibre, fermented foods, or plant variety</strong> &mdash; these are the main things that nourish good gut bacteria.</p>
+        <p>Simple swaps like adding curd, fruits, whole grain roti, or dal can make a big difference to your gut health over time.</p>
+        {% endif %}
+        <p style="margin-top: 14px; font-size: 13px; color: var(--text-light);">This tool gives a general idea based on nutritional data &mdash; not a medical diagnosis.</p>
+    </div>
+
+    <!-- ===== ACTION BUTTONS ===== -->
+    <div class="btn-row">
+        <a href="/" class="btn btn-primary">&#8592; Try Another Meal</a>
+        <a href="/model-info" class="btn btn-outline">How does this work?</a>
+    </div>
+
+</div>
+
+{% endblock %}
+
+{% block scripts %}
+<!-- Render the feature importance chart using data from the server -->
+<script>
+    // Pass contribution data from Jinja to JavaScript
+    var chartLabels = [];
+    var chartValues = [];
+
+    {% for nutrient, contribution in result.feature_contributions %}
+    chartLabels.push("{{ nutrient }}");
+    chartValues.push({{ contribution }});
+    {% endfor %}
+
+    // Call the chart rendering function from main.js
+    renderFeatureChart(chartLabels, chartValues);
+</script>
+{% endblock %}
